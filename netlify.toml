@@ -1,0 +1,3 @@
+# ask.anuj — static site, no build
+[build]
+  publish = "."

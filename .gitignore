@@ -1,0 +1,4 @@
+# Optional: add config.js here if you don't want keys in the repo (then set them in Vercel env)
+# config.js
+node_modules
+.DS_Store

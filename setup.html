@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ask.anuj — one-time setup</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; max-width: 560px; margin: 2rem auto; padding: 0 1rem; }
+    h1 { font-size: 1.5rem; }
+    .step { background: #f0f0f0; border-radius: 12px; padding: 1.25rem; margin: 1.25rem 0; }
+    .step h2 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+    a.btn { display: inline-block; background: #0d9373; color: #fff; padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; font-weight: 600; margin: 0.5rem 0.5rem 0 0; }
+    a.btn:hover { background: #0b7a5f; }
+    textarea { width: 100%; height: 180px; font-family: monospace; font-size: 12px; padding: 0.75rem; border: 1px solid #ccc; border-radius: 8px; margin: 0.5rem 0; }
+    button { background: #333; color: #fff; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; font-size: 14px; }
+    button:hover { background: #000; }
+    .done { color: #0d9373; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>ask.anuj — do this once</h1>
+  <p>Two steps. Then share your site link and anyone can send you messages.</p>
+
+  <div class="step">
+    <h2>Step 1: Create the database table</h2>
+    <p><a href="https://supabase.com/dashboard/project/bqubkffgkkxpbrrrihbl/sql/new" target="_blank" rel="noopener" class="btn">Open Supabase SQL editor →</a></p>
+    <p>In the page that opens: paste the SQL below into the editor, then click <strong>Run</strong>. You should see “Success”.</p>
+    <textarea id="sql" readonly>create table if not exists public.questions (
+  id uuid primary key default gen_random_uuid(),
+  message text not null,
+  category text not null,
+  created_at timestamptz default now()
+);
+
+alter table public.questions enable row level security;
+
+create policy "Anyone can read questions"
+  on public.questions for select to anon using (true);
+
+create policy "Anyone can insert questions"
+  on public.questions for insert to anon with check (true);</textarea>
+    <p><button type="button" onclick="copySql()">Copy SQL</button> <span id="copied"></span></p>
+  </div>
+
+  <div class="step">
+    <h2>Step 2: Deploy on Vercel</h2>
+    <p><a href="https://vercel.com/new" target="_blank" rel="noopener" class="btn">Open Vercel →</a></p>
+    <p><strong>Option A — with GitHub:</strong> Push this folder to a GitHub repo, then on Vercel click “Add New” → “Project”, import that repo. Vercel will detect it as static; click Deploy. You’ll get a URL like <code>https://ask-anuj.vercel.app</code>.</p>
+    <p><strong>Option B — from your computer (no Git):</strong> Open Terminal in this folder and run:</p>
+    <p><code style="background:#eee;padding:0.3rem 0.5rem;border-radius:4px;display:inline-block;">npx vercel</code></p>
+    <p>Log in if asked, then follow the prompts. Vercel will give you a live URL — that’s the link to share.</p>
+  </div>
+
+  <p class="done">After that, open your live link and test by sending a message. You’re done.</p>
+
+  <script>
+    function copySql() {
+      var el = document.getElementById('sql');
+      el.select();
+      document.execCommand('copy');
+      var span = document.getElementById('copied');
+      span.textContent = 'Copied.';
+      setTimeout(function() { span.textContent = ''; }, 2000);
+    }
+  </script>
+</body>
+</html>

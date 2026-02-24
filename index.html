@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ask.anuj — anonymously bother Anuj</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&family=Press+Start+2P&family=Righteous&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="noise-overlay"></div>
+
+  <!-- Floating chaos -->
+  <div class="floating-el cat-1">🐱</div>
+  <div class="floating-el cat-2">🐈</div>
+  <div class="floating-el car">🚗</div>
+  <div class="floating-el bike">🏍️</div>
+  <div class="floating-el macbook">💻</div>
+  <div class="floating-el cat-3">😺</div>
+  <div class="floating-el car-2">🏎️</div>
+  <div class="floating-el macbook-2">💻</div>
+  <div class="floating-el cat-4">🐈‍⬛</div>
+  <div class="floating-el bike-2">🛵</div>
+
+  <main class="container">
+    <header class="hero">
+      <h1 class="title">ask<span class="dot">.</span>anuj</h1>
+      <p class="tagline">Anonymous chaos. One Anuj. No limits.</p>
+      <p class="sub">(yes, really. ask him his credit card pin. we have that category.)</p>
+    </header>
+
+    <section class="ask-box">
+      <form id="ask-form" class="ask-form">
+        <label class="label">What's on your mind?</label>
+        <textarea
+          id="message"
+          name="message"
+          placeholder="Type literally anything... (it's anonymous, go wild)"
+          rows="4"
+          maxlength="500"
+          required
+        ></textarea>
+        <span class="char-count"><span id="char-num">0</span>/500</span>
+
+        <label class="label category-label">Pick a vibe (scroll the bar):</label>
+        <div class="select-wrapper">
+          <select id="category" name="category" required>
+            <option value="" disabled selected>— choose chaos level —</option>
+            <option value="work">Work / Career</option>
+            <option value="collab">Collaboration query</option>
+            <option value="love">Confessing love for Anuj</option>
+            <option value="life">Life advice</option>
+            <option value="tech">Tech question</option>
+            <option value="credit-card">Ask Anuj his credit card PIN</option>
+            <option value="roast">Roast request</option>
+            <option value="compliment">Compliment</option>
+            <option value="random">Random thought</option>
+            <option value="existential">Existential crisis</option>
+            <option value="recipe">Recipe request</option>
+            <option value="music">Music recommendation</option>
+            <option value="book">Book recommendation</option>
+            <option value="startup">Startup idea feedback</option>
+            <option value="debug">Debug my code (please)</option>
+            <option value="fix-macbook">Can you fix my laptop? (MacBook only)</option>
+            <option value="cats">Cat pics / pet exchange</option>
+            <option value="motorcycle">Motorcycle advice</option>
+            <option value="cars">Car enthusiast talk</option>
+            <option value="macbook-debate">Best MacBook model debate</option>
+            <option value="meme">Meme submission</option>
+            <option value="dad-joke">Dad joke delivery</option>
+            <option value="conspiracy">Conspiracy theory</option>
+            <option value="hot-take">Hot take</option>
+            <option value="unpopular">Unpopular opinion</option>
+            <option value="shower-thought">Shower thought</option>
+            <option value="3am">3am thought</option>
+            <option value="chaos">Chaos query (no category fits)</option>
+            <option value="secret-admirer">Secret admirer</option>
+            <option value="hi">Just saying hi</option>
+          </select>
+        </div>
+
+        <button type="submit" class="submit-btn">SEND IT 🚀</button>
+      </form>
+    </section>
+
+    <div id="status-msg" class="status-msg" role="alert" aria-live="polite"></div>
+    <section class="feed">
+      <h2 class="feed-title">Recent chaos (what people asked)</h2>
+      <div id="questions-list" class="questions-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    ask.anuj — cats • cars • motorcycles • MacBooks only. no windows laptops allowed.
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
